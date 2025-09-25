@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieExpress</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif;}
+  body {line-height:1.6; background:#f4f4f9; color:#333;}
+
+  /* Header */
+  header {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    color:#fff;
+    padding:20px 10px;
+    text-align:center;
+  }
+  header h1 {margin-bottom:10px; font-size:2.2rem;}
+  nav a {
+    color:#fff;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:1rem;
+  }
+  nav a:hover {text-decoration:underline;}
+
+  /* Hero Section */
+  .hero {
+    background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-text {
+    background: rgba(0,0,0,0.6);
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    color:#fff;
+  }
+  .hero-text h2 {font-size:2.8rem; margin-bottom:15px;}
+  .hero-text p {font-size:1.2rem; margin-bottom:20px;}
+  .btn {display:inline-block; padding:12px 25px; background:#ffd700; color:#000; font-weight:bold; border-radius:25px; cursor:pointer;}
+  .btn:hover {background:#ffcc00;}
+
+  /* Page Sections */
+  .page-content {max-width:1000px; margin:50px auto; padding:0 20px; display:none;}
+  h2 {color:#ff416c; margin-bottom:30px; text-align:center; font-size:2rem;}
+
+  /* Menu Grid */
+  .menu-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+  .menu-item {
+    background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 6px 15px rgba(0,0,0,0.1); text-align:center; transition:transform 0.3s;
+  }
+  .menu-item:hover {transform:translateY(-5px);}
+  .menu-item img {width:100%; height:200px; object-fit:cover;}
+  .menu-item h3 {margin:10px 0; color:#ff416c;}
+  .menu-item p {margin-bottom:10px; font-weight:bold; color:#222;}
+  .order-btn {
+    background:#ff416c; color:#fff; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; margin-bottom:15px;
+  }
+  .order-btn:hover {background:#ff4b2b;}
+
+  /* About Section */
+  .page-content p {margin-bottom:15px; font-size:1.1rem; line-height:1.6;}
+
+  /* Contact Form */
+  .contact-form {display:flex; flex-direction:column; gap:15px; max-width:500px; margin:auto;}
+  .contact-form input, .contact-form textarea {padding:12px; border:1px solid #ccc; border-radius:10px; font-size:1rem; outline:none;}
+  .contact-form button {padding:12px; border:none; background:#ff416c; color:#fff; border-radius:10px; font-size:1rem; font-weight:bold; cursor:pointer;}
+  .contact-form button:hover {background:#ff4b2b;}
+
+  /* Footer */
+  footer {background:#222; color:#fff; text-align:center; padding:20px 10px; margin-top:50px;}
+
+  @media(max-width:600px){
+    .hero-text h2 {font-size:2rem;}
+    nav a {margin:0 8px; font-size:0.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍔 FoodieExpress</h1>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('menu')">Menu</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h2>Delicious Food, Delivered Fast</h2>
+    <p>Order from your favorite restaurants at the comfort of your home.</p>
+    <span class="btn" onclick="showPage('menu')">Order Now</span>
+  </div>
+</section>
+
+<section id="menu" class="page-content">
+  <h2>Our Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1606755962776-5d6e5187c7b7?auto=format&fit=crop&w=800&q=80" alt="Cheese Burger">
+      <h3>Cheese Burger</h3>
+      <p>₹150</p>
+      <button class="order-btn" onclick="placeOrder('Cheese Burger',150)">Order Now</button>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1601924582975-cf2745e62b2b?auto=format&fit=crop&w=800&q=80" alt="Veg Pizza">
+      <h3>Veg Pizza</h3>
+      <p>₹250</p>
+      <button class="order-btn" onclick="placeOrder('Veg Pizza',250)">Order Now</button>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1617196038206-1c70b30eb4a0?auto=format&fit=crop&w=800&q=80" alt="White Sauce Pasta">
+      <h3>White Sauce Pasta</h3>
+      <p>₹200</p>
+      <button class="order-btn" onclick="placeOrder('White Sauce Pasta',200)">Order Now</button>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1617196038252-efc6aa6d4606?auto=format&fit=crop&w=800&q=80" alt="Chicken Biryani">
+      <h3>Chicken Biryani</h3>
+      <p>₹300</p>
+      <button class="order-btn" onclick="placeOrder('Chicken Biryani',300)">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="page-content">
+  <h2>About Us</h2>
+  <p>
+    FoodieExpress is your trusted partner for food delivery. We connect customers with their favorite restaurants and deliver fresh and delicious food to their doorstep.
+  </p>
+  <p>
+    Our mission is to make dining convenient, affordable, and enjoyable while supporting local restaurants. We are committed to quick delivery, quality service, and customer satisfaction.
+  </p>
+</section>
+
+<section id="contact" class="page-content">
+  <h2>Contact Us</h2>
+  <form class="contact-form" onsubmit="alert('Message Sent!'); return false;">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 FoodieExpress | All Rights Reserved</p>
+</footer>
+
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.hero, .page-content').forEach(sec => sec.style.display='none');
+  document.getElementById(pageId).style.display='block';
+}
+showPage('home');
+
+function placeOrder(item, price){
+  const now = new Date();
+  const deliveryTime = new Date(now.getTime() + 40*60000);
+  const hours = deliveryTime.getHours();
+  const minutes = deliveryTime.getMinutes().toString().padStart(2,'0');
+  alert(`✅ Order Placed!\nItem: ${item}\nPrice: ₹${price}\nEstimated Delivery Time: ${hours}:${minutes}`);
+}
+</script>
+
+</body>
+</html>
